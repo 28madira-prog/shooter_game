@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <title>Floating Target Shooter</title>
+</head>
+<body>
+    <a-scene>
+        <!-- Sky -->
+        <a-sky color="#87CEEB"></a-sky>
+        
+        <!-- Camera with cursor for shooting -->
+        <a-camera>
+            <a-cursor 
+                geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+                material="color: red; shader: flat">
+            </a-cursor>
+        </a-camera>
+        
+        <!-- Ground -->
+        <a-plane position="0 0 -4" rotation="-90 0 0" width="100" height="100" color="#228B22"></a-plane>
+        
+        <!-- Lighting -->
+        <a-light type="ambient" color="#404040"></a-light>
+        <a-light type="point" position="0 10 0"></a-light>
+    <!-- Basic Target -->
+<!-- Target 1: Horizontal Movement -->
+<div id="scoreDisplay">Score: 0</div>
+
+<a-sphere 
+    id="target1"
+    position="3 2 -5" 
+    radius="0.4" 
+    color="red"
+    class="target"
+    animation="property: position; to: -3 2 -5; dur: 4000; dir: alternate; loop: true; easing: linear">
+</a-sphere>
+
+<!-- Target 2: Vertical Movement -->
+<a-box 
+    id="target2"
+    position="-2 1 -4" 
+    width="0.8" height="0.8" depth="0.8"
+    color="blue"
+    class="target"
+    animation="property: position; to: -2 4 -4; dur: 2500; dir: alternate; loop: true; easing: easeInOutQuad">
+</a-box>
+
+<!-- Target 3: Circular Movement -->
+<a-cylinder 
+    id="target3"
+    position="0 3 -6" 
+    radius="0.3" height="0.6"
+    color="green"
+    class="target"
+    animation__rotate="property: rotation; to: 0 360 0; dur: 3000; loop: true; easing: linear"
+    animation__orbit="property: position; to: 2 3 -6; dur: 5000; dir: alternate; loop: true; easing: easeInOutSine">
+</a-cylinder>
+
+<!-- Target 4: Fast Zigzag -->
+<a-sphere 
+    id="target4"
+    position="1 1.5 -3" 
+    radius="0.3" 
+    color="yellow"
+    class="target"
+    animation="property: position; to: -1 3.5 -7; dur: 1500; dir: alternate; loop: true; easing: easeInOutBounce">
+</a-sphere>
+<!-- Target 5: Slow Diagonal Movement -->
+<a-cone 
+    id="target5"
+    position="-3 4 -4" 
+    radius-bottom="0.4" height="0.8"
+    color="purple"
+    class="target"
+    animation="property: position; to: 3 1 -7; dur: 6000; dir: alternate; loop: true; easing: easeInOutCubic">
+</a-cone>
+
+<!-- Target 6: Figure-8 Pattern -->
+<a-torus 
+    id="target6"
+    position="0 2 -5" 
+    radius="0.3" radius-tubular="0.1"
+    color="orange"
+    class="target"
+    animation__x="property: position; to: 2 2 -5; dur: 2000; dir: alternate; loop: true; easing: easeInOutSine"
+    animation__y="property: rotation; to: 0 360 0; dur: 4000; loop: true; easing: linear">
+</a-torus>
+
+<!-- Target 7: Bouncing Movement -->
+<a-octahedron 
+    id="target7"
+    position="2.5 1 -6" 
+    radius="0.4"
+    color="cyan"
+    class="target"
+    animation="property: position; to: 2.5 4 -3; dur: 1800; dir: alternate; loop: true; easing: easeOutBounce">
+</a-octahedron>
+
+<!-- Target 8: Spinning While Moving -->
+<a-dodecahedron 
+    id="target8"
+    position="-1.5 3.5 -3.5" 
+    radius="0.3"
+    color="magenta"
+    class="target"
+    animation__move="property: position; to: 1.5 1.5 -6.5; dur: 4500; dir: alternate; loop: true; easing: easeInOutQuart"
+    animation__spin="property: rotation; to: 360 360 0; dur: 2000; loop: true; easing: linear">
+</a-dodecahedron>
+
+<!-- Target 9: Fast Horizontal -->
+<a-sphere 
+    id="target9"
+    position="4 1.5 -4" 
+    radius="0.25" 
+    color="lime"
+    class="target"
+    animation="property: position; to: -4 1.5 -4; dur: 1200; dir: alternate; loop: true; easing: linear">
+</a-sphere>
+
+<!-- Target 10: Vertical Zigzag -->
+<a-box 
+    id="target10"
+    position="0 0.5 -7" 
+    width="0.6" height="0.6" depth="0.6"
+    color="pink"
+    class="target"
+    animation__up="property: position; to: 0 4.5 -7; dur: 3000; dir: alternate; loop: true; easing: easeInOutBack"
+    animation__side="property: position; to: 1.5 0.5 -7; dur: 1500; dir: alternate; loop: true; easing: easeInOutSine">
+</a-box>
+
+<!-- Target 11: Tiny Fast Target -->
+<a-sphere 
+    id="target11"
+    position="-2.5 2.5 -2.5" 
+    radius="0.2" 
+    color="gold"
+    class="target"
+    animation="property: position; to: 2.5 2.5 -8; dur: 2200; dir: alternate; loop: true; easing: easeInOutExpo">
+</a-sphere>
+
+<!-- Target 12: Large Slow Target -->
+<a-cylinder 
+    id="target12"
+    position="3.5 3 -8" 
+    radius="0.6" height="1.2"
+    color="navy"
+    class="target"
+    animation="property: position; to: -3.5 3 -8; dur: 8000; dir: alternate; loop: true; easing: easeInOutSine">
+</a-cylinder>
+
+<a-cursor 
+    geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+    material="color: red; shader: flat"
+    raycaster="objects: .target"
+    cursor="fuse: false">
+</a-cursor>
+<style>
+    #scoreDisplay {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        color: white;
+        font-family: Arial, sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 10px 15px;
+        border-radius: 5px;
+        z-index: 100;
+    }
+</style>
+
+<script>
+    let score = 0;
+    let targetsRemaining = 0;
+    
+    // Update score display
+    function updateScore() {
+        document.getElementById('scoreDisplay').textContent = 'Score: ' + score;
+    }
+    
+    // End game function
+    function endGame() {
+        // Create game over message
+        const gameOverDiv = document.createElement('div');
+        gameOverDiv.style.cssText = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 32px;
+            font-weight: bold;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 200;
+        `;
+        gameOverDiv.innerHTML = `
+            <h2>Game Over!</h2>
+            <p>Final Score: ${score}</p>
+            <p style="font-size: 18px; margin-top: 20px;">Refresh the page to play again</p>
+        `;
+        
+        document.body.appendChild(gameOverDiv);
+        console.log('Game Over! Final Score: ' + score);
+    }
+    
+    // Check if game should end
+    function checkGameEnd() {
+        targetsRemaining--;
+        console.log('Targets remaining: ' + targetsRemaining);
+        
+        if (targetsRemaining <= 0) {
+            setTimeout(() => {
+                endGame();
+            }, 600); // Wait for destruction animation to finish
+        }
+    }
+    
+    // Wait for the scene to load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Count initial targets
+        const targets = document.querySelectorAll('.target');
+        targetsRemaining = targets.length;
+        console.log('Starting with ' + targetsRemaining + ' targets');
+        
+        // Add click event to each target
+        targets.forEach(target => {
+            target.addEventListener('click', function() {
+                // Increase score
+                score += 10;
+                updateScore();
+                
+                // Add destruction animation
+                this.setAttribute('animation__destroy', {
+                    property: 'scale',
+                    to: '0 0 0',
+                    dur: 500,
+                    easing: 'easeInQuad'
+                });
+                
+                // Remove target after animation
+                setTimeout(() => {
+                    this.remove();
+                    checkGameEnd(); // Check if game should end
+                }, 500);
+                
+                console.log('Target destroyed! Score: ' + score);
+            });
+        });
+    });
+</script>
+
+
+
+
+	</a-scene>
+</body>
+</html>
